@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  
+  <script src="user.js"></script>
+  <script src="darkmode.js"></script>
+
+  <nav class="navbar">
+    <div class="logo" data-fr="CarRental" data-en="CarRental">CarRental</div>
+
+    <ul class="nav-links">
+      <li><a href="#" data-fr="Accueil" data-en="Home">Accueil</a></li>
+      <li><a href="#" data-fr="Voitures" data-en="Cars">Voitures</a></li>
+      <li><a href="reservation.html" data-fr="Réservations" data-en="Bookings">Réservations</a></li>
+      <select id="languageSelect" onchange="translatePage(this.value)">
+        <option value="fr">Fr</option>
+        <option value="en">Eng</option>
+      </select>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="userBtn" class="user-btn">
+        <i class="fa-solid fa-user"></i>
+      </button>
+
+      <button id="logoutBtn" class="user-btn" style="display:block;" onclick="logout()" data-fr="Déconnexion" data-en="Logout">Déconnexion</button>
+      <button id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+  </nav>
+
+  <section id="panneau">
+    <h2 data-fr="Voitures disponibles" data-en="Available Cars">Voitures disponibles</h2>
+    <div id="car-list"></div>
+  </section>
+
+  <section id="booking-section" style="display:none;">
+    <h2 data-fr="Réservation" data-en="Booking">Réservation</h2>
+    <img id="bimg" src="" alt="">
+
+    <form id="bookingForm">
+      <label data-fr="Voiture :" data-en="Car:">Voiture :</label>
+      <input type="text" id="carName" readonly>
+
+      <label data-fr="Prix / jour :" data-en="Price / day:">Prix / jour :</label>
+      <input type="text" id="price" readonly>
+
+      <label data-fr="Nom du client :" data-en="Client Name:">Nom du client :</label>
+      <input type="text" id="clientName" required>
+
+      <label data-fr="Nombre de jours :" data-en="Number of days:">Nombre de jours :</label>
+      <input type="number" id="days" min="1" required>
+
+      <button type="submit" data-fr="Confirmer la réservation" data-en="Confirm Booking">Confirmer la réservation</button>
+      <button type="button" onclick="closeForm()" data-fr="Annuler" data-en="Cancel">Annuler</button>
+    </form>
+  </section>
+
+  <div id="pagination" class="pagination">
+    <button id="prevBtn" data-fr="Précédent" data-en="Previous">Précédent</button>
+    <span id="pageInfo"></span>
+    <button id="nextBtn" data-fr="Suivant" data-en="Next">Suivant</button>
+  </div>
+
+  <script src="initCars.js"></script>
+  <script src="cars.js"></script>
+  <script src="translation.js"></script>
+  <script>
+    translatePage('fr');
+  </script>
+</body>
+</html>

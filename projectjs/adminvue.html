@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - CarRental</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="trans.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo" data-en="CarRental Admin" data-fr="CarRental Admin">CarRental Admin</div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showSection('usersSection', this)" data-en="Users" data-fr="Utilisateurs">Utilisateurs</a></li>
+      <li><a href="#" onclick="showSection('carsSection', this)" data-en="Cars" data-fr="Voitures">Voitures</a></li>
+      <li><a href="#" onclick="showSection('promoSection', this)" data-en="Promotions" data-fr="Promotions">Promotions</a></li>
+      <li><a href="#" onclick="showSection('statsSection', this)" data-en="Statistics" data-fr="Statistiques">Statistiques</a></li>
+    </ul>
+    
+    <select id="languageSelect" onchange="translatePage(this.value)">
+      <option value="fr" data-en="Fr" data-fr="Fr">Fr</option>
+      <option value="en" data-en="Eng" data-fr="Eng">Eng</option>
+    </select>
+    <button onclick="logout()" class="logout-btn" data-en="Logout" data-fr="Déconnexion">Déconnexion</button>
+    
+  </nav>
+  
+
+  <div class="admin-container">
+
+    <!-- UTILISATEURS -->
+    <section id="usersSection" class="admin-section">
+      <h2 data-en="User Management" data-fr="Gestion des utilisateurs">Gestion des utilisateurs</h2>
+      <input type="email" id="newEmail" placeholder="Email" data-placeholder-en="Email" data-placeholder-fr="Email">
+      <input type="password" id="newPassword" placeholder="Mot de passe" data-placeholder-en="Password" data-placeholder-fr="Mot de passe">
+      <select id="newRole">
+        <option value="user" data-en="User" data-fr="User">User</option>
+        <option value="admin" data-en="Admin" data-fr="Admin">Admin</option>
+      </select>
+      <button onclick="addUser()" data-en="Add User" data-fr="Ajouter utilisateur">Ajouter utilisateur</button>
+
+      <h3 data-en="User List" data-fr="Liste des utilisateurs">Liste des utilisateurs</h3>
+      <ul id="userList"></ul>
+    </section>
+
+    <!-- VOITURES -->
+    <section id="carsSection" class="admin-section">
+      <h2 data-en="Car Management" data-fr="Gestion des voitures">Gestion des voitures</h2>
+      <input type="text" id="carModel" placeholder="Modèle" data-placeholder-en="Car Model" data-placeholder-fr="Modèle">
+      <input type="number" id="carPrice" placeholder="Prix / jour" data-placeholder-en="Price / day" data-placeholder-fr="Prix / jour">
+      <input type="text" id="carImage" placeholder="Image (ex: img/208.jpg)" data-placeholder-en="Image (e.g., img/208.jpg)" data-placeholder-fr="Image (ex: img/208.jpg)">
+      <button onclick="addCar()" data-en="Add Car" data-fr="Ajouter voiture">Ajouter voiture</button>
+
+      <h3 data-en="Car List" data-fr="Liste des voitures">Liste des voitures</h3>
+      <ul id="articleList"></ul>
+    </section>
+
+    <!-- PROMOTIONS -->
+    <section id="promoSection" class="admin-section">
+      <h2 data-en="Promotion Management" data-fr="Gestion des promotions">Gestion des promotions</h2>
+      <input type="text" id="promoTitle" placeholder="Titre" data-placeholder-en="Title" data-placeholder-fr="Titre">
+      <input type="text" id="promoCarModel" placeholder="Modèle voiture" data-placeholder-en="Car Model" data-placeholder-fr="Modèle voiture">
+      <input type="number" id="promoDiscount" placeholder="Réduction (%)" data-placeholder-en="Discount (%)" data-placeholder-fr="Réduction (%)">
+      <input type="date" id="promoStartDate" data-placeholder-en="Start Date" data-placeholder-fr="Date de début">
+      <input type="date" id="promoEndDate" data-placeholder-en="End Date" data-placeholder-fr="Date de fin">
+      <button onclick="addPromotion()" data-en="Add Promotion" data-fr="Ajouter promotion">Ajouter promotion</button>
+
+      <h3 data-en="Existing Promotions" data-fr="Promotions existantes">Promotions existantes</h3>
+      <ul id="promoList"></ul>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section id="statsSection" class="admin-section">
+  <h2 data-en="Site Statistics" data-fr="📊 Statistiques du site">📊 Statistiques du site</h2>
+
+  <select id="statSelect" onchange="renderSelectedChart()">
+    <option value="" data-en="-- Select --" data-fr="-- Choisir --">-- Choisir --</option>
+    <option value="cars" data-en="Most Booked Cars" data-fr="Voitures les plus réservées">Voitures les plus réservées</option>
+    <option value="revenue" data-en="Revenue by Car" data-fr="Revenus par voiture">Revenus par voiture</option>
+    <option value="users" data-en="Bookings by User" data-fr="Réservations par utilisateur">Réservations par utilisateur</option>
+    <option value="revenueByUser" data-en="Revenue by User" data-fr="Revenus par utilisateur">Revenus par utilisateur</option>
+    <option value="bookingsByCar" data-en="Bookings by Car" data-fr="Réservations par voiture">Réservations par voiture</option>
+  </select>
+
+  <div class="chart-container" style="width:100%; max-width:600px; margin:40px auto;">
+    <canvas id="statsChart"></canvas>
+  </div>
+
+  <div class="chart-container" style="width:100%; max-width:600px; margin:40px auto;">
+    <canvas id="additionalChart1"></canvas>
+  </div>
+
+
+  </div>
+</section>
+
+
+  </div>
+
+  <script src="admin.js"></script>
+  <script src="translation.js"></script>
+  <script>
+    // Afficher par défaut la section Utilisateurs
+    showSection("usersSection", document.querySelector(".nav-links a"));
+  </script>
+
+</body>
+
+</html>

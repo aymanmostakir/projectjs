@@ -1,0 +1,57 @@
+if (!localStorage.getItem("cars")) {
+  const cars = [
+    {
+      id: 1,
+      model: "Dacia Logan",
+      price: 30,
+      type: "Economique",
+      image: "img/dacia-logan-dacia-logan-expression-1-0-eco-g-gris_9425190589.jpg"
+    },
+    {
+      id: 2,
+      model: "Peugeot 208",
+      price: 40,
+      type: "Compacte",
+      image: "img/208_ALLUREEV_M.avif"
+    },
+    {
+      id: 3,
+      model: "Renault Clio",
+      price: 45,
+      type: "Confort",
+      image: "img/renault-clio.jpg"
+    }
+  ];
+
+  localStorage.setItem("cars", JSON.stringify(cars));
+}
+if (!localStorage.getItem("stats")) {
+  const stats = [
+  { carModel: "Dacia Logan", bookingsCount: 2, totalRevenue: 210 },
+  { carModel: "Peugeot 208", bookingsCount: 1, totalRevenue: 80 },
+  { carModel: "Renault Clio", bookingsCount: 1, totalRevenue: 45 }
+];
+localStorage.setItem("stats",JSON.stringify(stats));}
+if (!localStorage.getItem("promotions")) {
+const promotions = [
+  {
+    id: 1,
+    title: "Promo Dacia Logan",
+    description: "30% de réduction sur la première journée !",
+    carModel: "Dacia Logan",
+    discount: 30,
+    startDate: "2025-12-27",
+    endDate: "2025-12-31"
+  },
+  {
+    id: 2,
+    title: "Offre Peugeot 208",
+    description: "20% de réduction sur le week-end",
+    carModel: "Peugeot 208",
+    discount: 20,
+    startDate: "2025-12-28",
+    endDate: "2025-12-30"
+  }
+];
+
+localStorage.setItem("promotions", JSON.stringify(promotions));}
